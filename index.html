@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Z Pinger — Fix Connection Drops, Reduce Ping Spikes &amp; Stabilize Internet (Windows, Android &amp; Chrome)</title>
+  <meta name="description" content="Stop internet connection drops, mobile data sleep, and high gaming ping spikes. Z Pinger keeps your Wi-Fi, 4G/5G hotspot, Ethernet, and mobile connection active with real-time latency monitoring and PC data analytics. Free on Windows, Android, Huawei, and Chrome.">
+  <meta name="keywords" content="Z Pinger, network stabilizer, fix ping spikes, keep internet connection alive, prevent 4G connection drop, mobile hotspot keep alive, gaming ping stabilizer Windows 10 11, ping monitor Android, Dialog Hutch Mobitel Airtel SLT ping fix, reduce packet loss, PC data usage monitor">
+  <meta name="author" content="Zentix Team">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://kaali-k.github.io/zpinger/">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+
+  <!-- Open Graph / Social SEO -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kaali-k.github.io/zpinger/">
+  <meta property="og:title" content="Z Pinger — Fix Connection Drops &amp; Stabilize Your Ping">
+  <meta property="og:description" content="Trusted by 100,000+ users worldwide. Keep Wi-Fi, 4G/5G mobile data, and Windows PC internet connections stable with zero idle drops. Available on Microsoft Store, Google Play, Huawei AppGallery, and Chrome.">
+  <meta property="og:image" content="https://kaali-k.github.io/zpinger/assets/og-banner.jpg">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Z Pinger — Network Stabilizer &amp; Ping Optimizer">
+  <meta name="twitter:description" content="Stop idle internet drops and high ping spikes on Windows PC, Android, and Chrome.">
+  <meta name="twitter:image" content="https://kaali-k.github.io/zpinger/assets/og-banner.jpg">
+
+  <!-- Structured Data: SoftwareApplication + FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Z Pinger - Network Stabilizer",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Windows 10, Windows 11, Android, ChromeOS",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.6",
+          "ratingCount": "1500"
+        },
+        "description": "Lightweight network connection stabilizer and real-time ping monitor that prevents carrier sleep, idle disconnects, and latency spikes across Wi-Fi, Ethernet, and mobile data.",
+        "downloadUrl": "https://apps.microsoft.com/detail/9NLW5P8S4J3L",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Zentix Team"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does my internet or mobile hotspot keep dropping or spiking ping when gaming or browsing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Mobile carriers, 4G/5G routers, and Windows network adapters often enter a low-power or idle sleep state when no active HTTP traffic is detected for a few seconds. When you click a link or make a move in a game, waking the connection causes sudden ping spikes or dropped packets. Z Pinger sends ultra-lightweight keep-alive requests to keep your route active."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Z Pinger use a lot of mobile data or slow down my PC?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Z Pinger dispatches tiny HTTP HEAD requests (~500 bytes per ping) and runs natively in the Windows System Tray or Android background service with minimal CPU and memory overhead."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which platforms does Z Pinger support?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Z Pinger is officially available for Windows 10/11 (Microsoft Store), Android (Google Play Store & Huawei AppGallery), and Google Chrome (Chrome Web Store Extension)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Z Pinger free and safe to use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Z Pinger is free to download on all official stores, digitally signed by Microsoft Store and Google Play, and keeps all logs, settings, and diagnostics locally on your device."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0A0A0C;
+      --surface: #151519;
+      --surface-2: #1B1B22;
+      --border: rgba(255, 255, 255, 0.08);
+      --green: #22C55E;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --blue: #4F8EF7;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(10, 10, 12, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.3px;
+    }
+    .brand img { width: 36px; height: 36px; border-radius: 9px; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      background: var(--green);
+      color: #051B0D;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 9px 18px;
+      border-radius: 10px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .nav-cta:hover { opacity: 0.92; transform: translateY(-1px); }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 0%, rgba(34, 197, 94, 0.14), transparent 58%);
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--green-soft);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: var(--green);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 22px;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      background: var(--green);
+      border-radius: 50%;
+    }
+    h1 {
+      font-size: clamp(34px, 5vw, 54px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -1.2px;
+      max-width: 820px;
+      margin: 0 auto 18px;
+    }
+    .highlight { color: var(--green); }
+    .hero-sub {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto 34px;
+    }
+
+    /* Download Grid */
+    .download-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 980px;
+      margin: 0 auto 44px;
+    }
+    .store-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      text-align: left;
+      transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+    }
+    .store-btn:hover {
+      border-color: var(--green);
+      background: var(--surface-2);
+      transform: translateY(-2px);
+    }
+    .store-btn.primary {
+      border-color: rgba(34, 197, 94, 0.5);
+      background: linear-gradient(180deg, rgba(34, 197, 94, 0.14), rgba(21, 21, 25, 0.95));
+    }
+    .store-tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--green);
+    }
+    .store-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .store-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .hero-preview {
+      max-width: 920px;
+      margin: 0 auto;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+    }
+    .hero-preview img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Sections */
+    section { padding: 68px 0; }
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 42px;
+    }
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      color: var(--green);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    h2 {
+      font-size: clamp(26px, 3.5vw, 36px);
+      font-weight: 700;
+      letter-spacing: -0.6px;
+      margin-bottom: 12px;
+    }
+    .section-desc { color: var(--muted); font-size: 15.5px; }
+
+    /* Problem / Solution Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+    }
+    .card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .card p { font-size: 14px; color: var(--muted); }
+    .icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--green-soft);
+      color: var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      margin-bottom: 16px;
+    }
+
+    /* Showcase Two-Column */
+    .showcase {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 32px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+    }
+    .showcase img {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    .feature-list { list-style: none; margin-top: 18px; }
+    .feature-list li {
+      padding: 8px 0;
+      font-size: 14.5px;
+      color: #CBD5E1;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .feature-list li strong { color: var(--green); margin-right: 6px; }
+
+    /* FAQ */
+    .faq-list { max-width: 820px; margin: 0 auto; display: grid; gap: 12px; }
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 15.5px;
+      color: var(--text);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    summary::after { content: "+"; color: var(--green); font-size: 20px; font-weight: 700; }
+    details[open] summary::after { content: "-"; }
+    details p { margin-top: 12px; color: var(--muted); font-size: 14px; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 0;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+    .footer-links a:hover { color: var(--green); }
+
+    @media (max-width: 960px) {
+      .download-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: 1fr; }
+      .showcase { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .download-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand">
+        <img src="assets/logo.png" alt="Z Pinger Logo">
+        <span>Z Pinger</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#why">Why Z Pinger</a>
+        <a href="#features">Features</a>
+        <a href="#platforms">Download</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a href="#platforms" class="nav-cta">Download Free</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="pill"><span class="dot"></span> 100,000+ Downloads Worldwide • Windows, Android &amp; Chrome</div>
+        <h1>Stop Connection Drops.<br><span class="highlight">Stabilize Your Ping.</span></h1>
+        <p class="hero-sub">
+          Tired of sudden 4G/5G mobile data freezes, router idle disconnects, and high gaming ping spikes? Z Pinger keeps your internet route continuously awake and responsive with ultra-lightweight keep-alive pings.
+        </p>
+
+        <div id="platforms" class="download-grid">
+          <a class="store-btn primary" href="https://apps.microsoft.com/detail/9NLW5P8S4J3L" target="_blank" rel="noopener">
+            <span class="store-tag">Windows 10 / 11 PC</span>
+            <span class="store-name">Microsoft Store</span>
+            <span class="store-sub">Official System Tray App</span>
+          </a>
+          <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.zentix.zpinger" target="_blank" rel="noopener">
+            <span class="store-tag">Android Mobile</span>
+            <span class="store-name">Google Play</span>
+            <span class="store-sub">Background Stabilizer</span>
+          </a>
+          <a class="store-btn" href="https://appgallery.huawei.com/app/C118637755" target="_blank" rel="noopener">
+            <span class="store-tag">Huawei Devices</span>
+            <span class="store-name">AppGallery</span>
+            <span class="store-sub">Official HMS Release</span>
+          </a>
+          <a class="store-btn" href="https://chromewebstore.google.com/detail/z-pinger-network-keep-ali/aelighdncbgiabkhjpollaemdiflogff" target="_blank" rel="noopener">
+            <span class="store-tag">Browser Utility</span>
+            <span class="store-name">Chrome Web Store</span>
+            <span class="store-sub">Lightweight Extension</span>
+          </a>
+        </div>
+
+        <div class="hero-preview">
+          <img src="assets/pc-dashboard.jpg" alt="Z Pinger Desktop Dashboard showing live latency chart and ping log console">
+        </div>
+      </div>
+    </section>
+
+    <section id="why">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">How It Fixes Lag &amp; Drops</div>
+          <h2>Why Does Your Connection Freeze When Idle?</h2>
+          <p class="section-desc">
+            Most mobile networks, 4G/5G pocket routers, and Wi-Fi adapters drop inactive sessions after a few seconds to save power — causing lag spikes when you open a page or play online games.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="icon-box">01</div>
+            <h3>Eliminate Carrier Sleep</h3>
+            <p>Dispatches lightweight HTTPS keep-alive pings every 5s–60s so your ISP or 4G/5G tower never puts your data session to sleep.</p>
+          </div>
+          <div class="card">
+            <div class="icon-box">02</div>
+            <h3>Smoother Gaming &amp; Calls</h3>
+            <p>Reduces sudden latency spikes and packet loss during online gaming, remote desktop sessions, live streams, and video calls.</p>
+          </div>
+          <div class="card">
+            <div class="icon-box">03</div>
+            <h3>Global &amp; Local ISP Targets</h3>
+            <p>Ping Google, Cloudflare (1.1.1.1), Google DNS (8.8.8.8), Fast.com, local ISP portals (Hutch, Dialog, Mobitel, Airtel, SLT), or Custom URLs.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="showcase">
+          <div>
+            <div class="section-label">Windows Desktop Edition</div>
+            <h2>Built for PC Gamers, Hotspots &amp; Daily Stability</h2>
+            <p class="section-desc">
+              Runs silently in your Windows System Tray with minimal RAM and near-zero GPU usage, while giving you real-time network visibility.
+            </p>
+            <ul class="feature-list">
+              <li><strong>+</strong> Live Latency Sparkline &amp; Min/Avg/Max Monitor</li>
+              <li><strong>+</strong> Daily &amp; Monthly PC System Data Usage Analytics</li>
+              <li><strong>+</strong> Wi-Fi Captive Portal Login &amp; Router Gateway Detector</li>
+              <li><strong>+</strong> Silent Windows Startup &amp; System Tray Background Mode</li>
+              <li><strong>+</strong> 100% Local &amp; Private — Zero Tracking</li>
+            </ul>
+          </div>
+          <div>
+            <img src="assets/pc-analytics.jpg" alt="Z Pinger Data Manager showing daily and monthly PC data usage analytics">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">Frequently Asked Questions</div>
+          <h2>Everything You Need to Know</h2>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>How does Z Pinger stabilize mobile data, Wi-Fi, and PC internet?</summary>
+            <p>Z Pinger sends tiny, periodic HTTP HEAD requests to reliable global or local ISP servers. This keeps your NAT table and cellular/router radio session active so your connection does not stall or disconnect during brief idle gaps.</p>
+          </details>
+          <details>
+            <summary>Does Z Pinger consume a lot of internet data or battery?</summary>
+            <p>No. Each keep-alive ping uses roughly 500 bytes (less than 1 KB). Even running continuously, total overhead is only a few megabytes per month, and adaptive Relax Mode saves battery when idle.</p>
+          </details>
+          <details>
+            <summary>Can I use Z Pinger to keep a 4G/5G hotspot or USB tethering active on Windows?</summary>
+            <p>Yes. Installing Z Pinger from the Microsoft Store keeps your Windows PC traffic active continuously, preventing phone hotspots and 4G routers from sleeping.</p>
+          </details>
+          <details>
+            <summary>Does Z Pinger collect my browsing history or personal data?</summary>
+            <p>No. Z Pinger never tracks websites you visit or collects personal information. All logs, settings, and data counters stay locally on your device.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; Zentix Team. All rights reserved. • Contact: <a href="mailto:zentixteamofficial@gmail.com">zentixteamofficial@gmail.com</a></div>
+      <div class="footer-links">
+        <a href="https://kaali-k.github.io/zpinger-privacy/windows.html" target="_blank" rel="noopener">Windows Privacy &amp; Terms</a>
+        <a href="https://kaali-k.github.io/zpinger-privacy/google.html" target="_blank" rel="noopener">Android Privacy</a>
+        <a href="https://kaali-k.github.io/zpinger-privacy/extension.html" target="_blank" rel="noopener">Chrome Extension Privacy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
