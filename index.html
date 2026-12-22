@@ -801,16 +801,20 @@
             <p>No. Each ping uses less than 1 KB, and there is zero heavy background traffic or VPN tunneling overhead. Your full bandwidth stays dedicated to your games, streams, and downloads.</p>
           </details>
           <details>
-            <summary>Can I use Z Pinger to keep a 4G/5G hotspot or USB tethering active on Windows?</summary>
-            <p>Yes. Running Z Pinger on Windows 10/11 keeps your PC traffic active continuously, preventing mobile hotspots and 4G/5G routers from disconnecting during idle gaps.</p>
+            <summary>How does Z Pinger work on Android, Windows PC, and Chrome?</summary>
+            <p>On Android (Google Play &amp; AppGallery), Z Pinger runs as a lightweight foreground service with a Quick Settings Tile. On Windows 10/11, it runs quietly in the System Tray and tracks PC data usage. In Chrome, the extension keeps your browser network session active using lightweight background alarms.</p>
+          </details>
+          <details>
+            <summary>Can I keep a 4G/5G hotspot, mobile data, or Wi-Fi connection active 24/7?</summary>
+            <p>Yes. Whether you are gaming on mobile data, tethering via USB/hotspot to a PC, or browsing on Wi-Fi, Z Pinger prevents idle disconnects and keeps your connection responsive.</p>
           </details>
           <details>
             <summary>Which endpoint should I choose for the best stability?</summary>
-            <p>For most global users, Google (Default), Cloudflare (1.1.1.1), or Google DNS (8.8.8.8) gives the lowest latency. If you are on a supported local carrier like Hutch, selecting your carrier preset optimizes local keep-alive routing, or you can enter any custom server URL.</p>
+            <p>For most global users, Google (Default), Cloudflare (1.1.1.1), or Google DNS (8.8.8.8) gives the lowest latency. If you are on a supported regional carrier like Hutch, selecting your carrier preset optimizes keep-alive routing, or you can enter any custom server URL.</p>
           </details>
           <details>
-            <summary>Does Z Pinger run in the background when I close the window on PC?</summary>
-            <p>Yes. Closing the window minimizes Z Pinger to the Windows System Tray so it continues stabilizing your internet quietly with ~0% GPU usage. You can quit completely anytime from the tray menu or Settings.</p>
+            <summary>Does Z Pinger run in the background without draining battery or GPU?</summary>
+            <p>Yes. On Android, Adaptive Relax Mode automatically scales intervals when idle to save battery. On Windows 10/11, closing the window minimizes Z Pinger to the System Tray with ~0% GPU usage.</p>
           </details>
           <details>
             <summary>Is Z Pinger safe and private?</summary>
