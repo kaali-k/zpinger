@@ -529,24 +529,42 @@
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
-      padding: 36px 0;
+      padding: 48px 0 32px;
       color: var(--muted);
       font-size: 13.5px;
+      background: #08080A;
     }
-    .footer-inner {
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 32px;
+    }
+    .footer-col h4 {
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 14px;
+    }
+    .footer-col ul { list-style: none; display: grid; gap: 10px; }
+    .footer-col a:hover { color: var(--green); }
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
+      gap: 12px;
+      font-size: 12.5px;
     }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
-    .footer-links a:hover { color: var(--green); }
 
     @media (max-width: 960px) {
       .download-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .stats-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .grid-3, .lang-grid { grid-template-columns: 1fr; }
+      .grid-3, .lang-grid, .footer-grid { grid-template-columns: 1fr; }
       .showcase { grid-template-columns: 1fr; padding: 20px; }
     }
     @media (max-width: 768px) {
@@ -574,7 +592,7 @@
         <a href="#why">Fix Lag &amp; Drops</a>
         <a href="#features">Features</a>
         <a href="#networks">Networks</a>
-        <a href="#guides">Guides</a>
+        <a href="#how-it-works">How It Works</a>
         <a href="#faq">FAQ</a>
       </nav>
       <div class="nav-actions">
@@ -593,7 +611,7 @@
       <a href="#why">Fix Connection Drops</a>
       <a href="#features">PC &amp; Mobile Features</a>
       <a href="#networks">Supported Networks</a>
-      <a href="#guides">Guides (EN / SI / TA)</a>
+      <a href="#how-it-works">How It Works</a>
       <a href="#faq">FAQ</a>
     </nav>
   </header>
@@ -719,10 +737,10 @@
     <section id="networks">
       <div class="container">
         <div class="section-head">
-          <div class="section-label">Global &amp; Regional Endpoints</div>
-          <h2>Works on Every ISP, Wi-Fi &amp; Mobile Carrier</h2>
+          <div class="section-label">Global Anycast &amp; Custom Endpoints</div>
+          <h2>Works Worldwide on Every ISP, Wi-Fi &amp; 4G/5G Carrier</h2>
           <p class="section-desc">
-            Pick from ultra-fast global DNS/speed servers, Sri Lankan ISP keep-alive endpoints, or enter up to 3 Custom URLs.
+            Connect to ultra-fast global DNS and speed test servers anywhere in the world, use built-in regional carrier presets (including Hutch, Dialog, Mobitel, Airtel, and SLT Fiber), or enter up to 3 Custom URLs.
           </p>
         </div>
         <div class="tag-cloud">
@@ -731,37 +749,37 @@
           <span class="net-tag">Google DNS (8.8.8.8)</span>
           <span class="net-tag">Fast.com (Speed)</span>
           <span class="net-tag">YouTube</span>
+          <span class="net-tag">Custom URL 1–3</span>
           <span class="net-tag">Hutch</span>
           <span class="net-tag">Dialog</span>
           <span class="net-tag">Mobitel</span>
           <span class="net-tag">Airtel</span>
           <span class="net-tag">SLT Fiber</span>
-          <span class="net-tag">Custom URL 1–3</span>
         </div>
       </div>
     </section>
 
-    <section id="guides">
+    <section id="how-it-works">
       <div class="container">
         <div class="section-head">
-          <div class="section-label">Multi-Language Quick Guide</div>
-          <h2>Internet Connection Stability in Your Language</h2>
+          <div class="section-label">3-Step Setup</div>
+          <h2>Stabilize Your Connection in Seconds</h2>
         </div>
         <div class="lang-grid">
           <div class="card">
-            <span class="lang-badge">English</span>
-            <h3>Keep Internet Active &amp; Smooth</h3>
-            <p>Install Z Pinger on Windows PC or Android, choose Cloudflare (1.1.1.1) or your mobile carrier, and press Power to stop idle drops and ping lag.</p>
+            <div class="icon-box">1</div>
+            <h3>Install on Your Device</h3>
+            <p>Get Z Pinger from the Microsoft Store for Windows 10/11, Google Play or AppGallery for Android, or the Chrome Web Store.</p>
           </div>
           <div class="card">
-            <span class="lang-badge">සිංහල (Sinhala)</span>
-            <h3>4G / Wi-Fi Connection Drop &amp; Ping Lag හදන්න</h3>
-            <p>Dialog, Hutch, Mobitel, Airtel හෝ SLT Fiber වල game ගහද්දී හෝ net යද්දී ping වැඩි වෙන එක සහ connection drop වෙන එක නවත්තන්න Z Pinger පාවිච්චි කරන්න.</p>
+            <div class="icon-box">2</div>
+            <h3>Pick Server &amp; Interval</h3>
+            <p>Select Cloudflare (1.1.1.1), Google, Fast.com, your carrier preset, or a custom URL, and choose a 5s–60s interval or Relax Mode.</p>
           </div>
           <div class="card">
-            <span class="lang-badge">தமிழ் (Tamil)</span>
-            <h3>இணைய வேகம் மற்றும் Ping நிலைத்தன்மை</h3>
-            <p>4G/5G மொபைல் டேட்டா, Wi-Fi மற்றும் ஹாட்ஸ்பாட் இணைப்புகள் துண்டிக்கப்படுவதையும் Ping அதிகரிப்பதையும் தடுக்க Z Pinger உதவுகிறது.</p>
+            <div class="icon-box">3</div>
+            <h3>Run Quietly in Background</h3>
+            <p>Press Power once. Z Pinger keeps your network route awake in the Windows System Tray or Android background with near-zero resource usage.</p>
           </div>
         </div>
       </div>
@@ -771,7 +789,7 @@
       <div class="container">
         <div class="section-head">
           <div class="section-label">Frequently Asked Questions</div>
-          <h2>Common Questions About Connection &amp; Ping</h2>
+          <h2>Everything You Need to Know</h2>
         </div>
         <div class="faq-list">
           <details open>
@@ -783,12 +801,20 @@
             <p>No. Each ping uses less than 1 KB, and there is zero heavy background traffic or VPN tunneling overhead. Your full bandwidth stays dedicated to your games, streams, and downloads.</p>
           </details>
           <details>
-            <summary>Can I run Z Pinger in the background on Windows 10 and Windows 11?</summary>
-            <p>Yes. Closing the window minimizes Z Pinger to the Windows System Tray so it continues stabilizing your PC or hotspot connection quietly with ~0% GPU usage.</p>
+            <summary>Can I use Z Pinger to keep a 4G/5G hotspot or USB tethering active on Windows?</summary>
+            <p>Yes. Running Z Pinger on Windows 10/11 keeps your PC traffic active continuously, preventing mobile hotspots and 4G/5G routers from disconnecting during idle gaps.</p>
+          </details>
+          <details>
+            <summary>Which endpoint should I choose for the best stability?</summary>
+            <p>For most global users, Google (Default), Cloudflare (1.1.1.1), or Google DNS (8.8.8.8) gives the lowest latency. If you are on a supported local carrier like Hutch, selecting your carrier preset optimizes local keep-alive routing, or you can enter any custom server URL.</p>
+          </details>
+          <details>
+            <summary>Does Z Pinger run in the background when I close the window on PC?</summary>
+            <p>Yes. Closing the window minimizes Z Pinger to the Windows System Tray so it continues stabilizing your internet quietly with ~0% GPU usage. You can quit completely anytime from the tray menu or Settings.</p>
           </details>
           <details>
             <summary>Is Z Pinger safe and private?</summary>
-            <p>Yes. All official builds are distributed and signed through Microsoft Store, Google Play, Huawei AppGallery, and Chrome Web Store. Your logs and settings remain strictly on your device.</p>
+            <p>Yes. All official builds are distributed and signed through Microsoft Store, Google Play, Huawei AppGallery, and Chrome Web Store. Your logs, settings, and data counters stay strictly on your device.</p>
           </details>
         </div>
       </div>
@@ -796,12 +822,39 @@
   </main>
 
   <footer>
-    <div class="container footer-inner">
-      <div>&copy; Zentix Team. All rights reserved. • Contact: <a href="mailto:zentixteamofficial@gmail.com">zentixteamofficial@gmail.com</a></div>
-      <div class="footer-links">
-        <a href="https://kaali-k.github.io/zpinger-privacy/windows.html" target="_blank" rel="noopener">Windows Privacy &amp; Terms</a>
-        <a href="https://kaali-k.github.io/zpinger-privacy/google.html" target="_blank" rel="noopener">Android Privacy</a>
-        <a href="https://kaali-k.github.io/zpinger-privacy/extension.html" target="_blank" rel="noopener">Chrome Privacy</a>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand" style="margin-bottom: 10px;">
+            <img src="assets/logo.png" alt="Z Pinger Logo">
+            <span>Z Pinger</span>
+          </div>
+          <p style="max-width: 340px; font-size: 13px; margin-bottom: 10px;">
+            Lightweight network connection stabilizer and real-time ping monitor for Windows, Android, and Chrome.
+          </p>
+          <a href="mailto:zentixteamofficial@gmail.com" style="color: var(--green); font-weight: 600;">zentixteamofficial@gmail.com</a>
+        </div>
+        <div class="footer-col">
+          <h4>Official Downloads</h4>
+          <ul>
+            <li><a href="https://apps.microsoft.com/detail/9NLW5P8S4J3L" target="_blank" rel="noopener">Microsoft Store (Windows PC)</a></li>
+            <li><a href="https://play.google.com/store/apps/details?id=com.zentix.zpinger" target="_blank" rel="noopener">Google Play (Android)</a></li>
+            <li><a href="https://appgallery.huawei.com/app/C118637755" target="_blank" rel="noopener">Huawei AppGallery</a></li>
+            <li><a href="https://chromewebstore.google.com/detail/z-pinger-network-keep-ali/aelighdncbgiabkhjpollaemdiflogff" target="_blank" rel="noopener">Chrome Web Store Extension</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal &amp; Privacy</h4>
+          <ul>
+            <li><a href="https://kaali-k.github.io/zpinger-privacy/windows.html" target="_blank" rel="noopener">Windows Privacy &amp; Terms</a></li>
+            <li><a href="https://kaali-k.github.io/zpinger-privacy/google.html" target="_blank" rel="noopener">Android Privacy Policy</a></li>
+            <li><a href="https://kaali-k.github.io/zpinger-privacy/extension.html" target="_blank" rel="noopener">Chrome Extension Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; Zentix Team. All rights reserved.</span>
+        <span>Built for Global Connection Stability</span>
       </div>
     </div>
   </footer>
